@@ -1,6 +1,6 @@
 # Star Projector Card
 
-A custom Home Assistant dashboard card for a star projector, styled like the built-in tile card. It controls the main switch, the laser and the colored lamp from one place. No HACS add-ons are required.
+A custom Home Assistant dashboard card for a star projector, styled like the built-in tile card. It controls the main switch, the laser and the colored lamp from one place.
 
 ## Features
 
@@ -29,14 +29,14 @@ Add a **Manual** card to your dashboard:
 type: custom:star-projector-card
 name: Star projector
 power: switch.star_projector
-laser: switch.star_projector_laser
+laser: light.star_projector_laser
 light: light.star_projector_light
 ```
 
 | Option | Required | Default | Description |
 | --- | --- | --- | --- |
 | `power` | Yes | | Main switch entity |
-| `laser` | Yes | | Laser switch entity |
+| `laser` | Yes | | Light entity of the laser |
 | `light` | Yes | | Light entity of the lamp |
 | `name` | No | Light's friendly name | Title shown on the card |
 | `power_icon` | No | `mdi:power` | Icon of the main button |
