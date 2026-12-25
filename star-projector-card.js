@@ -1,9 +1,25 @@
-const HUE_START = 60;
+const HUE_START = 60; // a színsáv sárgánál kezdődik, mint a képen
 
 class StarProjectorCard extends HTMLElement {
+  static async getConfigElement() {
+    const version = new URL(import.meta.url).search;
+    await import(`./star-projector-card-editor.js${version}`);
+    return document.createElement('star-projector-card-editor');
+  }
+
+  static getStubConfig(hass) {
+    const find = (domain, match) => Object.keys(hass.states).find(
+      (id) => id.startsWith(`${domain}.`) && id.includes('star') && match(id)) || '';
+    return {
+      power: find('switch', (id) => !id.includes('laser')),
+      laser: find('switch', (id) => id.includes('laser')),
+      light: find('light', () => true),
+    };
+  }
+
   setConfig(config) {
     for (const key of ['power', 'laser', 'light']) {
-      if (!config[key]) throw new Error(`Missing entity: ${key}`);
+      if (!(key in config)) throw new Error(`Missing entity: ${key}`);
     }
     this._config = config;
     this._build();

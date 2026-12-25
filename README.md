@@ -1,6 +1,6 @@
 # Star Projector Card
 
-A custom Home Assistant dashboard card for a star projector, styled like the built-in tile card. It controls the main switch, the laser and the colored lamp from one place.
+A custom Home Assistant dashboard card for a star projector, styled like the built-in tile card. It controls the main switch, the laser and the colored lamp from one place. No HACS add-ons are required.
 
 ## Features
 
@@ -13,9 +13,9 @@ A custom Home Assistant dashboard card for a star projector, styled like the bui
 
 ## Installation
 
-1. Copy `star-projector-card.js` to `/config/www/`. If you had to create the `www` folder, restart Home Assistant.
+1. Copy `star-projector-card.js` and `star-projector-card-editor.js` to `/config/www/`. If you had to create the `www` folder, restart Home Assistant.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
-   - URL: `/local/star-projector-card.js?v=3`
+   - URL: `/local/star-projector-card.js?v=4`
    - Type: JavaScript module
 3. Refresh your browser.
 
@@ -23,20 +23,20 @@ If you don't see **Resources**, enable **Advanced mode** in your user profile (n
 
 ## Configuration
 
-Add a **Manual** card to your dashboard:
+Add the **Star projector card** from the card picker and set it up in the visual editor. Only the main card file needs to be added as a resource. You can also use YAML:
 
 ```yaml
 type: custom:star-projector-card
 name: Star projector
 power: switch.star_projector
-laser: light.star_projector_laser
+laser: switch.star_projector_laser
 light: light.star_projector_light
 ```
 
 | Option | Required | Default | Description |
 | --- | --- | --- | --- |
 | `power` | Yes | | Main switch entity |
-| `laser` | Yes | | Light entity of the laser |
+| `laser` | Yes | | Laser switch entity |
 | `light` | Yes | | Light entity of the lamp |
 | `name` | No | Light's friendly name | Title shown on the card |
 | `power_icon` | No | `mdi:power` | Icon of the main button |
@@ -52,4 +52,4 @@ light: light.star_projector_light
 
 ## Updating
 
-After replacing the file, increase the `?v=` number in the resource URL and refresh the browser, so the cached copy isn't used.
+After replacing the files, increase the `?v=` number in the resource URL and refresh the browser, so the cached copy isn't used.
