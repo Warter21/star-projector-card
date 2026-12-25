@@ -1,4 +1,4 @@
-const HUE_START = 60; // a színsáv sárgánál kezdődik, mint a képen
+const HUE_START = 60;
 
 class StarProjectorCard extends HTMLElement {
   setConfig(config) {
